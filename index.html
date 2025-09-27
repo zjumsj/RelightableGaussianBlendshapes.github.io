@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Relightable Gaussian Blendshapes for Head Avatar Animation">
+  <meta name="keywords" content="Relighting, Gaussian splatting, facial reconstruction, facial animation, blendshapes">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relightable Gaussian Blendshapes for Head Avatar Animation</title>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <!-- <link rel="icon" href="./static/images/favicon.svg"> -->
+  
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script> 
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script> 
+  
+
+
+</head>
+<body>
+
+      <!--
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="https://keunhong.com">
+      <span class="icon">
+          <i class="fas fa-home"></i>
+      </span>
+      </a>
+
+
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          More Research
+        </a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="https://hypernerf.github.io">
+            HyperNeRF
+          </a>
+          <a class="navbar-item" href="https://nerfies.github.io">
+            Nerfies
+          </a>
+          <a class="navbar-item" href="https://latentfusion.github.io">
+            LatentFusion
+          </a>
+          <a class="navbar-item" href="https://photoshape.github.io">
+            PhotoShape
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</nav>
+    -->
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-2 publication-title">Relightable Gaussian Blendshapes for Head Avatar Animation</h1>
+          <h2 class="title is-4 publication-title" style="color:#6e6e6e;margin-top: 2; margin-bottom: 2">CAD/Graphics 2025</h2>
+          <div class="is-size-5 publication-authors"> 
+            <span class="author-block">
+              Shengjie Ma</span>&nbsp;&nbsp;&nbsp;&nbsp;
+            <span class="author-block">
+              Youyi Zheng</span>&nbsp;&nbsp;&nbsp;&nbsp;
+            <span class="author-block">
+              Yanlin Weng </span>&nbsp;&nbsp;&nbsp;&nbsp;
+            <span class="author-block">
+              <a href="http://kunzhou.net">Kun Zhou</a>
+            </span>
+          </div> 
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">State Key Lab of CAD&CG, Zhejiang University</span>
+            <!-- <span class="author-block"><sup>2</sup>ZJU-FaceUnity Joint Lab of Intelligent Graphics</span> -->
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="https://www.sciencedirect.com/science/article/abs/pii/S0097849325001657"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              
+              <span class="link-block">
+                <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5338591"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>Preprint</span>
+                </a>
+              </span>
+              
+              <!-- <span class="link-block">
+              <a href="./pdf/suppl.pdf" 
+                class="external-link button is-normal is-rounded is-dark">
+                <span class="icon">
+                  <i class="fas fa-paperclip"></i> 
+                </span>
+                <span>Attachment</span>
+                </a>
+              </span> -->
+
+              <!-- Video Link. -->
+              <span class="link-block">
+                <a href="https://www.youtube.com/watch?v=dRVzrH9uJDo"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-youtube"></i>
+                  </span>
+                  <span>Video</span>
+                </a>
+              </span>
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href="https://github.com/zjumsj/RelightableGaussianBlendshapes"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                  </a>
+              </span>
+              <!-- Dataset Link. -->
+              <!--
+              <span class="link-block">
+                <a href="https://github.com/google/nerfies/releases/tag/0.1"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="far fa-images"></i>
+                  </span>
+                  <span>Data</span>
+                  </a>
+                -->
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <!--
+      <video id="teaser" autoplay muted loop playsinline height="100%">
+        <source src="./static/videos/teaser.mp4"
+                type="video/mp4">
+      </video>
+     -->
+     <img src="./static/images/teaser_v4_.jpg" class="center">
+
+     
+     <h2 class="subtitle has-text-centered" style="margin-top: 15px">
+        We extend Gaussian blendshapes to incorporate physically based rendering material properties, enabling support for relighting. Our approach allows real-time relighting of human head avatars (at 365fps) with arbitrary environment maps, while accounting for omnidirectional visibility.
+      </h2>
+    </div>
+
+  </div>
+</section>
+
+
+<!--
+<section class="hero is-light is-small">
+  <div class="hero-body">
+    <div class="container">
+      <div id="results-carousel" class="carousel results-carousel">
+        <div class="item item-steve">
+          <video poster="" id="steve" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/steve.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-chair-tp">
+          <video poster="" id="chair-tp" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/chair-tp.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-shiba">
+          <video poster="" id="shiba" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/shiba.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-fullbody">
+          <video poster="" id="fullbody" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/fullbody.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-blueshirt">
+          <video poster="" id="blueshirt" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/blueshirt.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-mask">
+          <video poster="" id="mask" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/mask.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-coffee">
+          <video poster="" id="coffee" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/coffee.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-toby">
+          <video poster="" id="toby" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/toby2.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+-->
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths"> 
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            We introduce Relightable Gaussian Blendshapes for modeling photorealistic head avatars. Our method learns a base head model with a neutral expression and a set of expression blendshapes from a monocular video captured in uncontrolled lighting conditions. Both the neutral model and expression blendshapes are represented as 3D Gaussians, which encapsulate not only geometric parameters but also physically based rendering (PBR) material properties. We utilize an environmental map to represent unknown lighting, and jointly optimize the Gaussian model and environmental light parameters. Besides, we implement a PBR shader that supports discrete light integration and omnidirectional visibility in real time (within 1 ms), a capability not seen in previous works. Another key design is the optimization of a personalized deformable mesh alongside the Gaussian blendshapes to derive normals and visibility, which are intractable to extract directly from Gaussians. Our method achieves the computational efficiency of Gaussian blendshapes at 365fps while enabling relighting under arbitrary environmental lighting, surpassing state-of-the-art methods in both quality and efficiency.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+    <!-- Paper video. TODO -->    
+  </div>
+    
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Live Demo -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3" style="margin-top: -20px">Live Demo</h2>
+        <div class="content has-text-centered">
+          <video id="replay-video" controls="" muted="" preload="" playsinline="" loop="" width="80%">
+            <source src="./static/videos/livedemo_v0.mp4" type="video/mp4">
+          </video>
+        </div>
+
+      </div>
+    </div>
+    <!--/ Live demo -->
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+
+    <!-- Pipeline -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3" style="margin-top: -20px">Pipeline</h2>
+        <img src="./static/images/pipeline1_v3_crop.jpg" class="center">
+        <div class="content has-text-justified">
+          <p style="margin-top: 30px">
+            Our method transforms a monocular video input into a relightable Gaussian blendshapes representation of a head avatar. This representation encompasses a neutral model \( B_0 \), a group of expression blendshapes \( B_1,B_2,...,B_K \), and the mouth interior model \( B_m \). All models are composited of Gaussians, with each Gaussian carries both geometric and material properties. Relightable avatar models of arbitrary expressions and poses can be generated by linear blending with expression parameters \( \psi'_k \) and linear blend skinning with joint and pose parameters \( \Theta' \). Normals and visibility are then interpolated from an associated deformable mesh. Given a novel lighting environment map \( L' \), each Gaussian is shaded using a PBR shader and rendered to photorealistic images in real time using Gaussian splatting. 
+          </p>
+        </div>
+
+        <!-- Taking a monocular video as input, our method learns a Gaussian blendshape representation of a head avatar, which consists of a neutral model \( B_0 \), a group of expression blendshapes \( B_1,B_2,...,B_K \), and the mouth interior model \( B_m \), all represented as 3D Gaussians. Avatar models of arbitrary expressions and poses can be generated by linear blending with expression coefficients \( \psi'_k \) and linear blend skinning with joint and pose parameters \( \Theta' \), from which we render high-fidelity images in real time using Gaussian splatting. -->
+
+        <!-- <p> <FONT COLOR="#ff0000">TODO </FONT> </p> -->
+
+        
+        <!-- <div class="content has-text-centered">
+          
+          <video id="replay-video" controls="" preload="" playsinline="" loop="" width="100%">
+            <source src="./static/videos/introduction_v0.mp4" type="video/mp4">
+          </video>
+        </div> -->
+        
+
+      </div>
+    </div>
+    <!--/ Pipeline -->
+
+  </div>
+</section>
+
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+
+    <!-- Results. -->
+    <div class="columns is-centered ">
+      <div class="column is-full-width">
+        <h2 class="title is-3 has-text-centered" style="margin-top: -30px">Comparisons</h2>
+
+        <div class="content has-text-justified">
+          <p>
+            We compare our method with state-of-the-art approaches, including the point-based PointAvatar and the mesh-based FLARE. We extend GaussianAvatars and MonoGaussianAvatar with material properties and apply the same lighting representation and PBR shader as used in our method to support relighting.
+          </p>
+        </div>
+
+        
+        <div class="content has-text-centered">
+          <video id="replay-video" controls="" muted="" preload="" playsinline="" loop="" width="100%">
+            <source src="./static/videos/comparison_v0.mp4" type="video/mp4">
+          </video>
+        </div>
+        
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered" style="margin-top: -30px">More Results</h2>
+    <div class="container">
+      <div id="results-carousel" class="carousel results-carousel">
+        <div class="item id0">
+          <video poster="" id="clip0" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/clip0.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="item id1">
+          <video poster="" id="clip1" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/clip1.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="item id2">
+          <video poster="" id="clip2" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/clip2.mp4" type="video/mp4">
+          </video>
+        </div>
+       <!-- Duplicate Items --> 
+        <div class="item id3">
+          <video poster="" id="clip3" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/clip0.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="item id4">
+          <video poster="" id="clip4" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/clip1.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="item id5">
+          <video poster="" id="clip5" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/clip2.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+    <div class="content has-text-justified" style="margin-top: 2rem;">
+      <p>
+        We introduce relightable Gaussian blendshapes for reconstructing a photorealistic head avatar from monocular video. Our approach decouples appearance into lighting and materials, represented as parameters of the Gaussian blendshapes. We circumvent the limitations of poor geometric representation inherent in Gaussians by deriving normals and visibility from the associated mesh. Additionally, we demonstrate the feasibility of computing omnidirectional visibility in real time. Our method outperforms existing approaches in both quality and performance.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{ma2025relightable,
+  author     = {Ma, Shengjie and Zheng, Youyi and Weng, Yanlin and Zhou, Kun},
+  title      = {Relightable Gaussian Blendshapes for Head Avatar Animation},
+  booktitle  = {International Conference on Computer-Aided Design and Compute Graphics},
+  year       = {2025},
+}</code></pre>
+  </div>
+</section>
+
+
+
+<footer class="footer">
+
+    
+  <div class="container">
+    <div class="content has-text-centered">
+    </div>
+       
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          
+          <p>
+            This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+            This webpage template is from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>. 
+            We sincerely thank <a href="https://keunhong.com/">Keunhong Park</a> for developing and open-sourcing this template.
+          </p>
+
+          <p><small>
+          <i class="ai ai-doi" style="color:#0066CC;"></i> 
+          Source: <em>Relightable Gaussian Blendshapes for Head Avatar Animation</em>, 
+          Computers & Graphics, 
+          DOI: <a href="https://doi.org/10.1016/j.cag.2025.104324" rel="nofollow">10.1016/j.cag.2025.104324</a>
+          </small></p>
+
+          <p><small style="color: #777;">
+          © 2025 Elsevier. All rights reserved.
+          </small></p>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+
+</body>
+</html>
